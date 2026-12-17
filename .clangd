@@ -1,3 +1,0 @@
-CompileFlags:
-  Compiler: gcc
-  Add: [-xc-header, -std=c11, -I.]
