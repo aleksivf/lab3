@@ -1,0 +1,7 @@
+*.o
+*.exe
+lab3
+lab3.exe
+.vscode/
+.idea/
+.clangd
