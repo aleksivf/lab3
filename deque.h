@@ -32,3 +32,6 @@ node_t *deque_get(const deque_t *d, size_t index);
 bool deque_insert(deque_t *d, Building *b, size_t index);
 bool deque_remove(deque_t *d, size_t index);
 bool deque_swap(node_t *a, node_t *b);
+
+deque_t *deque_from_array(Building **arr, size_t size);
+Building **deque_to_array(const deque_t *d);

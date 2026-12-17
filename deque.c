@@ -190,3 +190,28 @@ bool deque_swap(node_t *a, node_t *b) {
     b->building = tmp;
     return true;
 }
+
+deque_t *deque_from_array(Building **arr, size_t size) {
+    if (arr == NULL && size > 0) return NULL;
+    deque_t *d = deque_create();
+    if (d == NULL) return NULL;
+    for (size_t i = 0; i < size; i++) {
+        if (!deque_push_back(d, arr[i])) {
+            deque_destroy(d);
+            return NULL;
+        }
+    }
+    return d;
+}
+
+Building **deque_to_array(const deque_t *d) {
+    if (d == NULL || d->size == 0) return NULL;
+    Building **arr = malloc(d->size * sizeof(*arr));
+    if (arr == NULL) return NULL;
+    node_t *n = d->head;
+    for (size_t i = 0; i < d->size; i++) {
+        arr[i] = n->building;
+        n = n->next;
+    }
+    return arr;
+}
