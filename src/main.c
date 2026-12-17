@@ -8,10 +8,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-static void free_deque(deque_t *d) {
-    deque_destroy(d);
-}
-
 int main(int argc, char *argv[]) {
     Cli cli;
     if (!cli_parse(argc, argv, &cli)) {
